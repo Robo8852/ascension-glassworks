@@ -1,0 +1,59 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Brand: Black #0B0B0B, Gold #C8A96A, White #FFFFFF */
+  --ink: 0 0% 4.3%;
+  --bone: 0 0% 100%;
+  --gold: 38 44% 60%;
+  --gold-soft: 38 44% 60%;
+}
+
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html,
+body {
+  background-color: hsl(var(--ink));
+  color: hsl(var(--bone));
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+::selection {
+  background: hsl(var(--gold));
+  color: hsl(var(--ink));
+}
+
+/* Faint gold hairline grid used as parallax background layer */
+.hairline-grid {
+  background-image:
+    linear-gradient(to right, hsl(var(--gold) / 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, hsl(var(--gold) / 0.08) 1px, transparent 1px);
+  background-size: 96px 96px;
+}
+
+/* Diagonal hatch for the photo placeholder */
+.diagonal-hatch {
+  background-image: repeating-linear-gradient(
+    45deg,
+    hsl(var(--gold) / 0.045) 0px,
+    hsl(var(--gold) / 0.045) 1px,
+    transparent 1px,
+    transparent 14px
+  );
+}
+
+/* Subtle vignette over the placeholder for depth */
+.placeholder-vignette {
+  background: radial-gradient(
+    ellipse at center,
+    transparent 50%,
+    hsl(var(--ink) / 0.55) 100%
+  );
+}
